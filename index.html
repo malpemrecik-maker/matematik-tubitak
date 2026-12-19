@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="auto">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>matematik tübitak</title>
+  <style>
+    :root {
+      --bg: #09111E;
+      --surface: #0E192B;
+      --card: rgba(19, 34, 56, 0.88);
+      --border: rgba(186, 210, 255, 0.14);
+      --text: #EDF2F7;
+      --muted: #B4C2D6;
+      --accent: #DC2626;
+      --accent-hover: #B91C1C;
+      --dot: rgba(255, 255, 255, 0.06);
+      --btn-border: rgba(255, 255, 255, 0.16);
+      --ghost-border: rgba(186, 210, 255, 0.28);
+    }
+
+    html[data-theme="light"] {
+      --bg: #FFFFFF;
+      --surface: #FFFFFF;
+      --card: #F4F5F7;
+      --border: rgba(18, 28, 45, 0.14);
+      --text: #111827;
+      --muted: #4B5563;
+      --accent: #B91C1C;
+      --accent-hover: #991B1B;
+      --dot: rgba(18, 28, 45, 0.06);
+      --btn-border: rgba(18, 28, 45, 0.14);
+      --ghost-border: rgba(18, 28, 45, 0.22);
+    }
+
+    @media (prefers-color-scheme: light) {
+      html[data-theme="auto"] {
+        --bg: #FFFFFF;
+        --surface: #FFFFFF;
+        --card: #F4F5F7;
+        --border: rgba(18, 28, 45, 0.14);
+        --text: #111827;
+        --muted: #4B5563;
+        --accent: #B91C1C;
+        --accent-hover: #991B1B;
+        --dot: rgba(18, 28, 45, 0.06);
+        --btn-border: rgba(18, 28, 45, 0.14);
+        --ghost-border: rgba(18, 28, 45, 0.22);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+      background-size: 16px 16px;
+      color: var(--text);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .nav-spacer { width: 1px; height: 20px; }
+    .nav-links { display: flex; gap: 14px; flex-wrap: wrap; font-size: 14px; }
+    .nav-links a { color: var(--muted); text-decoration: none; }
+    .nav-links a:hover { color: var(--text); }
+
+    .theme-switch {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--card);
+    }
+
+    .theme-switch button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .theme-switch button.active {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    .cover {
+      min-height: calc(100vh - 60px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 48px 0;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      width: fit-content;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 4.2vw, 48px);
+      line-height: 1.18;
+      margin: 0 0 16px;
+      max-width: 24ch;
+    }
+
+    h2 {
+      font-size: 24px;
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--accent);
+      display: inline-block;
+    }
+
+    .lead { color: var(--muted); max-width: 68ch; font-size: 17px; margin: 0 0 16px; }
+    .strip { font-size: 14px; color: var(--muted); margin-bottom: 24px; }
+
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+      border: 1px solid var(--btn-border);
+      padding: 11px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--ghost-border);
+      padding: 11px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .toggle-row {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .credit-box {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      display: none;
+    }
+    .credit-box.open { display: block; }
+
+    section { padding: 56px 0; border-top: 1px solid var(--border); }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .metric-val { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+    .metric-lbl { font-size: 13px; color: var(--muted); }
+
+    .quote {
+      border-left: 3px solid var(--accent);
+      padding-left: 16px;
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .seg { display: inline-flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .seg button, .filter-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .seg button.active, .filter-btn.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .step-btn {
+      text-align: left;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .step-btn.active { border-color: var(--accent); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 14px; }
+    th, td { border: 1px solid var(--border); padding: 10px; text-align: left; vertical-align: top; }
+    th { background: var(--card); }
+
+    .search {
+      width: 100%;
+      max-width: 420px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .ref-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    .ref-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 14px;
+    }
+
+    .copy-btn {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      max-width: 1120px;
+      margin: 0 auto;
+      font-size: 14px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <div class="nav-spacer" aria-hidden="true"></div>
+      <nav class="nav-links" aria-label="Bölümler">
+        <a href="#kapak">Kapak</a>
+        <a href="#ozet">Özet</a>
+        <a href="#amac">Amaç &amp; Problem</a>
+        <a href="#tasarim">Tasarım</a>
+        <a href="#surec">Süreç</a>
+        <a href="#literatur">Literatür</a>
+        <a href="#analiz">Analiz</a>
+        <a href="#etik">Etik &amp; Kaynakça</a>
+      </nav>
+      <div class="theme-switch" role="group" aria-label="Tema seçimi">
+        <button type="button" data-theme="auto" class="active">Otomatik</button>
+        <button type="button" data-theme="light">Açık</button>
+        <button type="button" data-theme="dark">Koyu</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="kapak" class="cover" style="border-top:0;">
+      <span class="eyebrow">Araştırma Özeti</span>
+      <h1>Meslek Lisesi Öğrencilerinde Matematik Başarısını Artırmaya Yönelik Etkileşimli Dijital Öğrenme Materyalinin Etkisinin İncelenmesi</h1>
+      <p class="lead">9. sınıf mesleki alanlarla ilişkili seviyelendirilmiş dijital matematik öğrenme modelinin temel matematik başarısına etkisinin yarı deneysel incelemesi.</p>
+      <div class="strip">~150 Öğrenci · Eskişehir Liseleri · Ön Test–Son Test Yarı Deneysel · 15 Ders Saati</div>
+      <div class="actions">
+        <a class="btn-primary" href="#ozet">Araştırmaya Geç</a>
+        <a class="btn-ghost" href="#literatur">Yöntem ve Literatür</a>
+      </div>
+      <div class="toggle-row">
+        <input type="checkbox" id="creditToggle" />
+        <label for="creditToggle">Künye Göster (Kimlikli sunum sürümü)</label>
+      </div>
+      <div id="creditBox" class="credit-box">
+        Araştırma Ekibi: Kayra Durkan, Selen Tongul · Danışman / Proje Koordinatörü: Emine Ezgi Zeytin
+      </div>
+    </section>
+
+    <section id="ozet">
+      <h2>Özet</h2>
+      <div class="grid-4">
+        <div class="card"><div class="metric-val">~150 Öğrenci</div><div class="metric-lbl">Çalışma Grubu</div></div>
+        <div class="card"><div class="metric-val">Eskişehir Liseleri</div><div class="metric-lbl">Evren</div></div>
+        <div class="card"><div class="metric-val">Yarı Deneysel</div><div class="metric-lbl">Ön Test–Son Test Desen</div></div>
+        <div class="card"><div class="metric-val">15 Ders Saati</div><div class="metric-lbl">Uygulama Süresi</div></div>
+      </div>
+    </section>
+
+    <section id="amac">
+      <h2>Amaç, Önem ve Problem Durumu</h2>
+      <div class="grid-2">
+        <div class="card">
+          <p>Araştırma, 9. sınıf meslek lisesi öğrencilerinin temel matematik başarılarını mesleki alanlarla ilişkilendirilmiş etkileşimli dijital öğrenme materyali aracılığıyla artırmayı ve derse yönelik motivasyonu desteklemeyi amaçlar.</p>
+        </div>
+        <div class="card">
+          <blockquote class="quote">
+            “Meslek lisesi 9. sınıf öğrencileri için geliştirilen seviyelendirilmiş dijital matematik öğrenme modelinin öğrencilerin temel matematik başarıları üzerindeki etkisi nedir?”
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section id="tasarim">
+      <h2>Araştırma Tasarımı ve Veri Toplama</h2>
+      <div class="seg">
+        <button type="button" id="btnExp" class="active">Deney Grubu</button>
+        <button type="button" id="btnCtrl">Kontrol Grubu</button>
+      </div>
+      <div id="groupPanel" class="card"></div>
+      <p class="lead" style="margin-top:14px;font-size:15px;">Veri toplama araçları: Doküman incelemesi ve uzman görüşü alınmış 4’lü Likert tipi anket formu.</p>
+    </section>
+
+    <section id="surec">
+      <h2>Uygulama Süreci (6 Adım)</h2>
+      <div class="steps" id="stepsGrid"></div>
+      <div id="stepDetail" class="card"></div>
+    </section>
+
+    <section id="literatur">
+      <h2>Literatür İncelemesi ve Araştırmacı Dosyası</h2>
+      <div class="seg" id="litFilters">
+        <button type="button" class="filter-btn active" data-focus="all">Tümü</button>
+        <button type="button" class="filter-btn" data-focus="tutum">Tutum &amp; Motivasyon</button>
+        <button type="button" class="filter-btn" data-focus="cebir">Kavramsal/Cebir</button>
+        <button type="button" class="filter-btn" data-focus="dijital">Dijital &amp; GME</button>
+        <button type="button" class="filter-btn" data-focus="mufredat">Öğretmen &amp; Müfredat</button>
+        <button type="button" class="filter-btn" data-focus="yeni">Yeni Eklenen</button>
+      </div>
+      <div id="litCards" class="grid-2"></div>
+      <table id="synthTable">
+        <thead>
+          <tr><th>Çalışma</th><th>Odak</th><th>Bölüm</th><th>Projeye Katkı</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section id="analiz">
+      <h2>Veri Analizi (SPSS)</h2>
+      <div class="seg">
+        <button type="button" id="btnNormYes" class="active">Normal Dağılım Var</button>
+        <button type="button" id="btnNormNo">Normal Dağılım Yok</button>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <strong>Ön Hazırlık ve Güvenirlik</strong>
+          <p>Eksik/hatalı formların ayıklanması, Cronbach Alfa güvenirlik katsayısı, çarpıklık-basıklık ve Shapiro-Wilk normallik kontrolü.</p>
+        </div>
+        <div id="normPanel" class="card"></div>
+      </div>
+    </section>
+
+    <section id="etik">
+      <h2>Etik İlkeler ve APA 7 Kaynakça</h2>
+      <div class="card" style="margin-bottom:18px;">
+        <strong>Etik Çerçeve:</strong> Gönüllülük esası, gerekli yasal izinler, veli/öğrenci onamı ve kişisel verilerin korunması gözetilir; kişisel iletişim bilgisi, sınıf/şube veya okul numarası yayımlanmaz.
+      </div>
+      <input id="refSearch" class="search" type="search" placeholder="Kaynakçada yazar, yıl veya anahtar kelime ara..." />
+      <ul id="refList" class="ref-list"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <a href="#kapak" style="color:inherit;text-decoration:none;">Başa Dön</a>
+    <span>Araştırma Ekibi: Kayra Durkan, Selen Tongul · Danışman / Proje Koordinatörü: Emine Ezgi Zeytin</span>
+  </footer>
+
+  <script>
+    const htmlEl = document.documentElement;
+    const savedTheme = localStorage.getItem("mat_tubitak_theme") || "auto";
+    htmlEl.setAttribute("data-theme", savedTheme);
+
+    document.querySelectorAll(".theme-switch button").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.theme === savedTheme);
+      btn.addEventListener("click", () => {
+        const t = btn.dataset.theme;
+        htmlEl.setAttribute("data-theme", t);
+        localStorage.setItem("mat_tubitak_theme", t);
+        document.querySelectorAll(".theme-switch button").forEach((b) => b.classList.toggle("active", b === btn));
+      });
+    });
+
+    const creditToggle = document.getElementById("creditToggle");
+    const creditBox = document.getElementById("creditBox");
+    creditToggle.addEventListener("change", () => creditBox.classList.toggle("open", creditToggle.checked));
+
+    const groupPanel = document.getElementById("groupPanel");
+    const btnExp = document.getElementById("btnExp");
+    const btnCtrl = document.getElementById("btnCtrl");
+    const renderGroup = (isExp) => {
+      btnExp.classList.toggle("active", isExp);
+      btnCtrl.classList.toggle("active", !isExp);
+      groupPanel.innerHTML = isExp
+        ? "<strong>Deney Grubu</strong><p>Seviyelendirilmiş etkileşimli dijital öğrenme materyali ile çalışır; hata türü analizi, ipucu, tekrar, seviyelendirilmiş etkinlik ve anlık geri bildirim alır.</p>"
+        : "<strong>Kontrol Grubu</strong><p>Mevcut öğretim yöntemi ve standart sınıf içi materyallerle devam eder.</p>";
+    };
+    renderGroup(true);
+    btnExp.onclick = () => renderGroup(true);
+    btnCtrl.onclick = () => renderGroup(false);
+
+    const steps = [
+      ["1. Literatür Taraması", "Meslek lisesi matematik başarısı, dijital materyaller ve kuramsal çerçevenin derlenmesi."],
+      ["2. Kazanım & Problem Derleme", "9. sınıf kazanımları ile mesleki alanlara uygun gerçek yaşam problemlerinin belirlenmesi."],
+      ["3. Dijital Materyal Tasarımı", "Hata türü analizi, ipucu ve kademeli etkinlik içeren etkileşimli yapının kurulması."],
+      ["4. Ön Test", "Başarı testi ve 4'lü Likert tipi ölçeklerin uygulanması."],
+      ["5. Deneyimleme (15 Ders Saati)", "Deney grubunda materyalin uygulanması ve geri bildirim süreçlerinin izlenmesi."],
+      ["6. Son Test & Analiz", "Son test uygulamaları, veri temizliği ve SPSS analizlerinin tamamlanması."]
+    ];
+    const stepsGrid = document.getElementById("stepsGrid");
+    const stepDetail = document.getElementById("stepDetail");
+    steps.forEach(([title, desc], idx) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "step-btn" + (idx === 0 ? " active" : "");
+      b.textContent = title;
+      b.onclick = () => {
+        document.querySelectorAll(".step-btn").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        stepDetail.innerHTML = `<strong>${title}</strong><p style="margin:6px 0 0;">${desc}</p>`;
+      };
+      stepsGrid.appendChild(b);
+    });
+    stepDetail.innerHTML = `<strong>${steps[0][0]}</strong><p style="margin:6px 0 0;">${steps[0][1]}</p>`;
+
+    const litData = [
+      { name: "Mumcu vd. (2012, 2015)", focus: "tutum", sec: "Bölüm I", note: "Meslek lisesi öğrencilerinin tutum ve öz yeterlik bulguları." },
+      { name: "Biçer & Ada (2020)", focus: "mufredat", sec: "Bölüm I", note: "Öğretim programına ilişkin öğretmen görüşleri." },
+      { name: "Can Yurt & Gündoğdu (2022)", focus: "tutum", sec: "Bölüm I", note: "Matematik-yaşam ilişkisi sorgulamalarına bağlamsal yanıt." },
+      { name: "Hatısaru & Erbaş (2013)", focus: "cebir", sec: "Bölüm I", note: "Fonksiyon kavramında kavramsal düzey incelemesi." },
+      { name: "Aksu & Koruklu (2015)", focus: "cebir", sec: "Bölüm I", note: "Mantıksal ve eleştirel düşünmenin başarıya etkisi." },
+      { name: "Tınaztepe vd. (2021)", focus: "mufredat", sec: "Bölüm I", note: "Müfredat karşılaştırması." },
+      { name: "Özüdoğru & Bümen (2016)", focus: "tutum", sec: "Bölüm I", note: "9. sınıf başarısını yordayan değişkenler." },
+      { name: "Kesici (2018) & Taşdemir (2022)", focus: "tutum", sec: "Bölüm I", note: "Motivasyon ve akademik başarı ilişkisi." },
+      { name: "Gürbaş & Öztürk (2022) / Kantaş & Susuz (2025)", focus: "dijital", sec: "Bölüm I", note: "Dijital oyun ve teknoloji becerisi çerçevesi." },
+      { name: "Yazır & Akkoç (2017)", focus: "cebir", sec: "Bölüm II (Yeni)", note: "9. sınıf cebirde kavramsal ve işlemsel bilgi." },
+      { name: "Demir (2017)", focus: "dijital", sec: "Bölüm II (Yeni)", note: "Gerçekçi Matematik Eğitimi yaklaşımı." },
+      { name: "Şenel Arslan & Aksu (2023)", focus: "mufredat", sec: "Bölüm II (Yeni)", note: "Öğretmen görüşleriyle program değerlendirmesi." },
+      { name: "Bozkurt & Özmantar (2020)", focus: "tutum", sec: "Bölüm II (Yeni)", note: "Öğrenci düşünceleri ve algıları." },
+      { name: "Kefci & Özturan Sağırlı (2025)", focus: "tutum", sec: "Bölüm II (Yeni)", note: "Tutum, kaygı ve problem çözme algısı." }
+    ];
+
+    const litCards = document.getElementById("litCards");
+    const synthBody = document.querySelector("#synthTable tbody");
+    let activeFocus = "all";
+
+    const renderLit = () => {
+      const items = litData.filter((d) => {
+        if (activeFocus === "all") return true;
+        if (activeFocus === "yeni") return d.sec.includes("Yeni");
+        return d.focus === activeFocus;
+      });
+      litCards.innerHTML = items.map((d) => `<div class="card"><strong>${d.name}</strong><div class="metric-lbl">${d.sec}</div><p style="margin:8px 0 0;">${d.note}</p></div>`).join("");
+      synthBody.innerHTML = items.map((d) => `<tr><td>${d.name}</td><td>${d.focus}</td><td>${d.sec}</td><td>${d.note}</td></tr>`).join("");
+    };
+    renderLit();
+
+    document.querySelectorAll("#litFilters .filter-btn").forEach((btn) => {
+      btn.onclick = () => {
+        activeFocus = btn.dataset.focus;
+        document.querySelectorAll("#litFilters .filter-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        renderLit();
+      };
+    });
+
+    const normPanel = document.getElementById("normPanel");
+    const btnNormYes = document.getElementById("btnNormYes");
+    const btnNormNo = document.getElementById("btnNormNo");
+    const renderNorm = (isParam) => {
+      btnNormYes.classList.toggle("active", isParam);
+      btnNormNo.classList.toggle("active", !isParam);
+      normPanel.innerHTML = isParam
+        ? "<strong>Parametrik Analiz</strong><p>Grup içi: İlişkili Örneklemler Testi<br/>Gruplar arası: İlişkisiz Örneklemler Testi</p>"
+        : "<strong>Parametrik Olmayan Analiz</strong><p>Grup içi: Wilcoxon İşaretli Sıralar Testi<br/>Gruplar arası: Mann-Whitney U Testi</p>";
+    };
+    renderNorm(true);
+    btnNormYes.onclick = () => renderNorm(true);
+    btnNormNo.onclick = () => renderNorm(false);
+
+    const refs = [
+      "Aksu, G., & Koruklu, N. (2015). Determination the effects of vocational high school students' logical and critical thinking skills on mathematics success. Eurasian Journal of Educational Research, 15(59), 181-206.",
+      "Biçer, F., & Ada, T. (2020). Matematik dersi öğretim programı üzerine meslek lisesi matematik öğretmenlerinin görüşleri. Anadolu Journal of Educational Sciences International, 10(1), 543-582. https://doi.org/10.18039/ajesi.682059",
+      "Bozkurt, E., & Özmantar, M. F. (2020). Meslek lisesi öğrencilerinin matematik dersine yönelik düşünceleri. 2. Uluslararası Fen, Matematik, Girişimcilik ve Teknoloji Eğitimi Kongresi Bildiri Özetleri Kitabı.",
+      "Can Yurt, E., & Gündoğdu, K
